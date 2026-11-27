@@ -25,6 +25,7 @@ COPY yo_restore.py ./
 COPY num2ru.py ./
 COPY warmup.py ./
 
-EXPOSE 5050
+ENV PORT=5051
+EXPOSE 5051
 
 CMD ["python", "server.py"]
