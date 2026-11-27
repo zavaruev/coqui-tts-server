@@ -51,6 +51,18 @@ curl -fsS http://localhost:5051/health
 # {"status":"ok","model":"xtts_v2","device":"cuda","pcm_cache":0}
 ```
 
+### Two instances
+
+The compose file starts one container on host GPU `0`. To run a second
+instance on the next GPU, copy this directory into a separate Compose project
+and change three values in its `docker-compose.yml`: set
+`deploy.resources.reservations.devices[0].device_ids` to `['1']`, set `PORT`
+(and the matching value in that project's `.env`) to a free host port, and
+rename `container_name`, for example `coqui-tts-2`. Keep
+`CUDA_VISIBLE_DEVICES=0` unchanged — `device_ids` selects the host GPU, and
+the container sees only that GPU as index 0. Each project keeps its own
+`./models` cache directory.
+
 ## REST API
 
 ### `POST /v1/audio/speech`
