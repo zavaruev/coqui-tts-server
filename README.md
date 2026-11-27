@@ -107,9 +107,11 @@ The server returns the first audio chunk as soon as XTTS produces it, so a long
 sentence starts playing before synthesis has finished. A client should buffer
 about 5.5 seconds (two chunks) before handing audio to a slow consumer.
 
-- Custom voices from `/voices` are not supported on this endpoint (their
-  latents would need precomputation); it answers HTTP 400 so the client can
-  fall back to the whole-file endpoint. Built-in speakers work normally.
+- A voice name that matches a file in /voices is not supported on this
+  endpoint (its latents would need precomputation): it answers HTTP 400 so the
+  client can fall back to the whole-file endpoint.
+- A voice name not found in /voices falls back to the built-in default and
+  streams normally; built-in speakers always work.
 - Complete results are cached (LRU, 128 entries) and shared with the whole-file
   endpoint. A truncated synthesis is never cached.
 
@@ -124,7 +126,7 @@ curl -sS -N -D - -X POST http://localhost:5051/v1/audio/speech/stream \
 | Method and path | Purpose |
 |---|---|
 | `GET /health` | Liveness, model device and PCM cache size. No authentication. |
-| `GET /v1/models` | The two model ids accepted in requests (`tts-1`, `tts-1-hd`). |
+| `GET /v1/models` | The two ids returned by this endpoint (`tts-1`, `tts-1-hd`); requests ignore the `model` field. |
 
 ## Text preparation
 
