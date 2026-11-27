@@ -15,7 +15,7 @@ services:
       # One GPU is passed through by device_ids; its index inside the container is always 0.
       - CUDA_VISIBLE_DEVICES=0
       # Coqui requires accepting the upstream XTTS model terms before the first download.
-      - COQUI_TOS_AGREED=1
+      - COQUI_TOS_AGREED=${COQUI_TOS_AGREED:-1}
       - PORT=${PORT:-5051}
       # In the conda-based PyTorch image libcudart lives in /opt/conda/lib,
       # which is not on the dynamic loader path by default.
