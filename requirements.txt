@@ -1,0 +1,14 @@
+TTS==0.22.0
+# TTS 0.22.0 requires transformers>=4.33.0 with no upper bound, so pip pulls
+# 5.x, which disables PyTorch < 2.6. Pinned to a version from the torch 2.1 era.
+transformers==4.40.2
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.3
+soundfile==0.12.1
+numpy<2.0
+# num2ru.py inflects numerals through pymorphy3. Without it the module silently
+# fell back to "no inflection" (a numeral stayed in dictionary form, e.g.
+# "1 okno" instead of "odno okno"; "do nol gradusov"). Pin it explicitly so
+# both services — coqui and silero (FROM coqui-tts) — share a working pipeline.
+pymorphy3==2.0.6

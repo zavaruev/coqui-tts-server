@@ -1,0 +1,16 @@
+# Local configuration
+.env
+
+# XTTS model cache: downloaded on first start, large, never committed
+models/
+
+# Optional custom speaker samples
+voices/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local build output
+build.log
